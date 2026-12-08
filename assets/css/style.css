@@ -177,3 +177,71 @@ ul, ol { list-style: none; }
   .site-header { font-size: 0.62rem; letter-spacing: 0.18em; }
   .folio { display: none; }
 }
+/* ==========================================================
+   VIRAR PÁGINA (efeito de livro) — View Transitions
+   Cole no FINAL do style.css
+   ========================================================== */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* O menu e a numeração ficam parados enquanto a página vira */
+.site-header { view-transition-name: site-header; }
+.folio { view-transition-name: folio; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+  animation-fill-mode: both;
+}
+
+/* Página atual: gira em volta da lombada (borda esquerda) */
+::view-transition-old(root) {
+  z-index: 2;
+  transform-origin: 0% 50%;
+  box-shadow: 18px 0 40px rgba(20, 43, 70, 0.35);
+  animation-name: pageFlipOut;
+}
+
+/* Próxima página: aparece por baixo, saindo da sombra */
+::view-transition-new(root) {
+  z-index: 1;
+  animation-name: pageRevealIn;
+}
+
+@keyframes pageFlipOut {
+  from {
+    transform: perspective(2200px) rotateY(0deg);
+    filter: brightness(1);
+  }
+  to {
+    transform: perspective(2200px) rotateY(-100deg);
+    filter: brightness(0.65);
+  }
+}
+
+@keyframes pageRevealIn {
+  from {
+    transform: scale(0.97);
+    filter: brightness(0.8);
+  }
+  to {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* Quem prefere menos movimento: sem animação */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Quando o navegador faz o efeito de livro, a cortina azul não é usada */
+.vt .page-turn { display: none; }
