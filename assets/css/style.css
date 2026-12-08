@@ -125,7 +125,8 @@ ul, ol { list-style: none; }
   background: var(--navy);
   pointer-events: none;
   transform: translateX(100%);
-  animation: turnOut 0.75s var(--ease) both;
+  will-change: transform;
+  animation: turnOut 0.5s var(--ease) both;
 }
 
 .page-turn::after {
@@ -137,7 +138,7 @@ ul, ol { list-style: none; }
 }
 
 .page-turn.is-leaving {
-  animation: turnIn 0.5s var(--ease) both;
+  animation: turnIn 0.35s var(--ease) both;
 }
 
 @keyframes turnOut {
